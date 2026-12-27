@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id=c width=2160 height=2700></canvas><script src=power.js></script><script src=roster.js></script><script src=draw.js></script><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.scale(2,2);const W=1080,H=1350,T=Math.PI*2,rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)},CX=540,CY=520;
+const R=(X,Y,r,st,op='source-over')=>{const g=x.createRadialGradient(X,Y,0,X,Y,r);st.forEach(q=>g.addColorStop(...q));x.save();x.globalCompositeOperation=op;x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()};
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0a1a4a');g.addColorStop(.5,'#1a1038');g.addColorStop(1,'#3a0a1c');x.fillStyle=g;x.fillRect(0,0,W,H);
+// storm clouds, lit from the burst: cool on the left, hot on the right
+x.save();x.filter='blur(26px)';for(let i=0;i<150;i++){const X=rnd(i)*1240-80,Y=rnd(i+200)*1250-60,d=Math.hypot(X-CX,Y-CY)/800,r=60+rnd(i+400)*110;x.globalAlpha=.16+.2*rnd(i+5);x.fillStyle=d<.42?'#ffc46a':X<CX?['#2f6be0','#16357f','#0b1536'][i%3]:['#e0541c','#8a1f2a','#2a0a26'][i%3];x.beginPath();x.ellipse(X,Y,r*1.5,r*.7,(rnd(i+9)-.5),0,T);x.fill()}x.restore();
+R(CX,CY,720,[[0,'rgba(255,250,225,1)'],[.12,'rgba(255,226,140,.95)'],[.35,'rgba(255,140,40,.5)'],[1,'rgba(0,0,0,0)']],'screen');
+x.save();x.globalCompositeOperation='screen';x.translate(CX,CY);x.filter='blur(5px)';for(let i=0;i<46;i++){const a=rnd(i+30)*T,w=.006+rnd(i+50)*.03,l=600+rnd(i+70)*900,q=x.createRadialGradient(0,0,60,0,0,l);q.addColorStop(0,'rgba(255,240,190,.5)');q.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=q;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a-w)*l,Math.sin(a-w)*l);x.lineTo(Math.cos(a+w)*l,Math.sin(a+w)*l);x.fill()}x.restore();
+const bolt=(X,Y,a,n,w,c)=>{x.save();x.globalCompositeOperation='screen';x.shadowColor=c;x.shadowBlur=40;x.strokeStyle='#fff';x.lineWidth=w;x.lineJoin='miter';x.beginPath();x.moveTo(X,Y);for(let i=0;i<n;i++){X+=Math.cos(a)*48+(rnd(i+X)-.5)*62;Y+=Math.sin(a)*48+(rnd(i+Y)-.5)*50;x.lineTo(X,Y)}x.stroke();x.stroke();x.restore()};
+bolt(20,30,.95,8,5,'#4aa0ff');bolt(210,-10,1.5,6,3,'#6ab8ff');bolt(1060,20,2.2,8,5,'#ff7a3a');bolt(900,-10,1.75,5,3,'#ff9a4a');
+// fighters: painted light and shade on top of the flat art
+const oc=document.createElement('canvas'),F=(id,X,Y,s,face,pose,rot=0,dim=0)=>{const S=Math.ceil(300*s);oc.width=oc.height=S*2;const o=oc.getContext('2d');o.scale(2,2);o.translate(S/2,S/2);o.rotate(rot);o.save();o.scale(s*face,s);fighter(o,id,{t:1.3+X*.01,pose,p:1,mood:'atk',tail:id=='scorpio'?.5:0});o.restore();o.setTransform(2,0,0,2,S,S);
+ const m=document.createElement('canvas');m.width=m.height=S*2;const mx=m.getContext('2d');mx.drawImage(oc,0,0);
+ o.globalCompositeOperation='source-atop';const a=Math.atan2(CY-Y,CX-X)||-1.57,lx=Math.cos(a),ly=Math.sin(a),L=62*s;let q;
+ q=o.createLinearGradient(0,-L,0,L*1.1);q.addColorStop(0,'rgba(8,4,40,0)');q.addColorStop(.45,'rgba(8,4,40,.05)');q.addColorStop(1,'rgba(8,4,40,.72)');o.fillStyle=q;o.fillRect(-S,-S,S*2,S*2);
+ if(dim){o.fillStyle=`rgba(30,14,60,${dim})`;o.fillRect(-S,-S,S*2,S*2)}
+ // rim light: silhouette minus a shifted copy of itself
+ const rim=(dx,dy,c,al)=>{const r=document.createElement('canvas');r.width=r.height=S*2;const k=r.getContext('2d');k.drawImage(m,0,0);k.globalCompositeOperation='source-in';k.fillStyle=c;k.fillRect(0,0,S*2,S*2);k.globalCompositeOperation='destination-out';k.drawImage(m,dx,dy);o.save();o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-atop';o.globalAlpha=al;o.drawImage(r,0,0);o.restore()};
+ rim(-5*s,6.5*s,'#ffe3a0',.95);rim((X<CX?5:-5)*s,1*s,X<CX?'#4aa8ff':'#ff6a2a',.9);
+ x.save();x.shadowColor='rgba(4,0,18,.75)';x.shadowBlur=26*s;x.shadowOffsetY=12*s;x.drawImage(oc,X-S/2,Y-S/2,S,S);x.restore()};
+F('aquarius',330,150,1.35,1,'up',-.2,.28);F('capricorn',755,150,1.35,-1,'up',.2,.28);F('sagittarius',118,262,1.45,1,'spread',-.25,.2);F('pisces',962,262,1.45,-1,'spread',.25,.2);
+F('gemini',545,215,1.6,1,'spread',0,.1);F('libra',310,385,1.75,1,'spread',-.15,.08);F('cancer',785,385,1.75,-1,'spread',.15,.08);F('taurus',118,508,1.8,1,'spread',-.12);F('virgo',968,540,1.95,-1,'spread',.12);
+F('scorpio',172,800,2.2,1,'spread',-.16);F('aries',880,775,2.35,-1,'spread',.16);F('leo',560,655,3,1,'spread',-.06);
+// title base: dark smoke, zodiac wheel, impact glow
+g=x.createLinearGradient(0,840,0,1350);g.addColorStop(0,'rgba(6,2,20,0)');g.addColorStop(.38,'rgba(6,2,20,.82)');g.addColorStop(1,'rgba(6,2,20,.97)');x.fillStyle=g;x.fillRect(0,820,W,530);
+x.save();x.globalCompositeOperation='screen';x.translate(540,1115);x.scale(1,.42);x.shadowColor='#ff8a2a';x.shadowBlur=50;for(const[r,l]of[[500,9],[395,5]]){x.strokeStyle='#ffb04a';x.lineWidth=l;x.beginPath();x.arc(0,0,r,0,T);x.stroke()}Object.values(ROSTER).forEach((f,i)=>{x.save();x.rotate(i/12*T+T/24);glyph(x,f.g,0,-447,84,'#ffd27a');x.restore()});x.restore();
+const Lg=(s,X,Y,z,max,cs,ls=0)=>{x.save();x.translate(X,Y);x.font=`900 ${z}px Inter`;x.letterSpacing=ls+'px';x.textAlign='center';x.textBaseline='middle';x.lineJoin='miter';x.miterLimit=3;const w=x.measureText(s).width;x.transform(Math.min(1,max/w),0,-.1,1,0,0);
+ for(let k=12;k>0;k--){x.strokeStyle=x.fillStyle=k>9?'#0a0418':'#3b1020';x.lineWidth=z*.09;x.strokeText(s,0,k*z*.008)}
+ x.shadowColor='rgba(255,140,40,.9)';x.shadowBlur=45;x.strokeStyle='#120620';x.lineWidth=z*.12;x.strokeText(s,0,0);x.shadowBlur=0;x.strokeStyle='#ffcf6a';x.lineWidth=z*.045;x.strokeText(s,0,0);
+ const q=x.createLinearGradient(0,-z*.38,0,z*.38);cs.forEach(c=>q.addColorStop(...c));x.fillStyle=q;x.fillText(s,0,0);x.restore()};
+const ST=[[0,'#ffffff'],[.42,'#dfe6f5'],[.5,'#7f8cab'],[.56,'#f4f7ff'],[1,'#a9b4cf']],GD=[[0,'#fffbe0'],[.42,'#ffd65a'],[.5,'#c2560f'],[.57,'#ffc53a'],[1,'#ff6a1a']];
+Lg('SUPER',540,935,74,500,ST,16);Lg('ZODIAC',540,1040,150,860,ST);Lg('SMASH',540,1208,224,960,GD);
+// embers and flare
+x.save();x.globalCompositeOperation='screen';for(let i=0;i<230;i++){const X=rnd(i+11)*W,Y=rnd(i+311)*H,s=.8+rnd(i+3)**3*5;x.shadowColor=X<430&&i%2?'#4aa8ff':'#ff8a2a';x.shadowBlur=14;x.fillStyle=X<430&&i%2?'#bfe2ff':'#ffd89a';x.globalAlpha=.4+rnd(i+8)*.6;x.beginPath();x.ellipse(X,Y,s*1.9,s*.7,Math.atan2(Y-CY,X-CX),0,T);x.fill()}x.restore();
+R(815,1130,150,[[0,'rgba(255,255,255,.75)'],[.12,'rgba(255,225,150,.45)'],[1,'rgba(0,0,0,0)']],'screen');
+R(540,620,960,[[0,'rgba(0,0,0,0)'],[.7,'rgba(0,0,0,0)'],[1,'rgba(2,0,14,.7)']]);
+</script>
