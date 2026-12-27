@@ -26,11 +26,11 @@ function fxd(p){const a=1-p.t/p.l;x.save();x.globalAlpha*=cl(a*1.6);x.translate(
  case'col':x.rotate(p.a);{const w=150*a;const g=x.createLinearGradient(0,0,1500,0);g.addColorStop(0,p.c);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.moveTo(-60,-w*.5);x.lineTo(1500,-w*1.5);x.lineTo(1500,w*1.5);x.lineTo(-60,w*.5);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.fillRect(-60,-w*.22,1250,w*.44)}}
  x.restore()}
 function fgt(f){if(f.s=='dead'||f.hide)return;if(f.inv>0&&f.s!='script'&&f.s!='dodge'&&G.fr%8<3)return;const o=G.A[1-f.i];
- if(f.y<=2&&Math.abs(f.x)<440){x.fillStyle='rgba(20,8,40,.35)';x.beginPath();x.ellipse(f.x,3,52*(1+f.y/900),9,0,0,TAU);x.fill()}
+ if(f.y<=2&&Math.abs(f.x)<440){x.fillStyle='rgba(20,8,40,.35)';x.beginPath();x.ellipse(f.x,3,52*Math.max(.1,1+f.y/900),9,0,0,TAU);x.fill()}
  if(f.s=='atk'&&f.mv?.k=='dash'||f.kill&&f.s=='hurt'||G.ult?.who==f.i&&f.f.ult.k=='rush')f.tr.forEach((p,i)=>{x.globalAlpha=.09*i/2;x.fillStyle=f.f.c;x.beginPath();x.arc(p[0],p[1]-46,20+i*3,0,TAU);x.fill()});x.globalAlpha=1;
- let pose='idle',mood=f.mood;if(f.s=='hurt'||f.s=='trap'){pose='hurt';mood='ko'}else if(f.s=='atk'){pose=f.pose||'idle';mood=mood||'atk'}else if(f.s=='script'){const u=G.ult;pose=u&&u.who==f.i?f.pose:'hurt';mood=pose=='hurt'?'ko':'atk'}else if(f.s=='counter')pose='guard';else if(!f.ground)pose='air';else if(Math.abs(f.vx)>90)pose='run';if(G.over&&G.win==f)mood='win',pose='cheer';
+ let pose='idle',mood=f.mood;if(f.s=='hurt'||f.s=='trap'){pose='hurt';mood='ko'}else if(f.s=='atk'){pose=f.pose||'idle';mood=mood||'atk'}else if(f.s=='script'){const u=G.ult;pose=G.fin||u&&u.who==f.i?f.pose:'hurt';mood=pose=='hurt'?'ko':'atk'}else if(f.s=='counter')pose='guard';else if(!f.ground)pose='air';else if(Math.abs(f.vx)>90)pose='run';if(G.over&&G.win==f)mood='win',pose='cheer';
  x.save();x.translate(f.x,f.y-72);if(f.s=='hurt'&&f.stun>.35)x.rotate(f.tm*13*Math.sign(f.vx));if(f.s=='dodge')x.rotate(f.tm/.34*TAU*Math.sign(f.vx));x.scale(f.face*1.32,1.32);
- fighter(x,f.id,{t:G.t+f.i,pose,p:f.pp||0,mood,tail:f.tail,flash:f.flash>.05,blink:(G.t+f.i*1.3)%2.7<.1});x.restore();
+ fighter(x,f.id,{t:G.t+f.i,pose,p:f.pp||0,mood,tail:f.tail,sil:!!G.fin?.c,flash:f.flash>.05,blink:(G.t+f.i*1.3)%2.7<.1});x.restore();
  if(f.s=='trap'){x.save();x.translate(f.x,f.y-50);x.globalAlpha=.7;circ(x,0,0,82+4*Math.sin(G.t*9),f.i?ROSTER[IDS[0]].c+'66':ROSTER[IDS[1]].c+'66',5);circ(x,-30,-38,12,'#fff',0);x.restore()}
  // name tag
  x.globalAlpha=.95;const y=f.y-206;x.fillStyle=f.f.c;poly(x,[[f.x-11,y+20],[f.x+11,y+20],[f.x,y+36]],f.f.c,3);TX(x,f.f.n,f.x,y,26,f.f.c,{st:8});x.globalAlpha=1}
@@ -68,6 +68,10 @@ function splash(){const t=G.t,part=eo((t-3.85)*2.4),fA=ROSTER[IDS[0]],fB=ROSTER[
  if(t<.45){x.globalAlpha=1;const p=1+.03*Math.sin(t*24);x.translate(540,958);x.rotate(-.13);x.scale(p,p);TX(x,'WHO WINS THIS FIGHT?',0,0,98,'#fff',{max:1000,st:28})}
  else if(t>2.65){const a=t-2.65,k=1+3.2*Math.pow(1-cl(a*5),2);x.globalAlpha=(1-part)*cl(a*9);x.translate(540,958);x.rotate(-.1+(a<.35?Math.sin(a*90)*.05:0));x.scale(k,k);for(let i=0;i<7;i++){const s=i%2?1:-1;x.save();x.rotate(i*.9);x.globalAlpha*=.8;poly(x,[[0,0],[170+30*Math.sin(t*40+i),-30*s],[150,8*s],[300,-6*s]],i%2?fA.c:fB.c,5);x.restore()}TX(x,'VS',0,0,250,'#ffd84a',{st:46})}
  x.restore();if(t>2.65&&t<2.82){x.fillStyle=`rgba(255,255,255,${1-(t-2.65)/.17})`;x.fillRect(0,0,1080,1920)}}
+function finbg(){const u=G.fin,m=u.mid,k=cl(u.t*4),L=G.A[u.s>0?u.a:u.d],R=G.A[u.s>0?u.d:u.a];if(u.c){x.fillStyle='#fff';x.fillRect(-2500,-2800,5000,5000);return}
+ x.fillStyle=`rgba(6,0,18,${.86*k})`;x.fillRect(-2500,-2800,5000,5000);for(const[f,s]of[[L,-1],[R,1]]){const g=x.createLinearGradient(m+s*420,0,m,0);g.addColorStop(0,f.f.c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.6*k;x.fillStyle=g;x.fillRect(s<0?m-900:m,-1500,900,3000)}x.globalAlpha=1}
+function fintx(){const u=G.fin,k=cl(u.t*4);if(u.c)return;speed(540,850,'#fff',.16*k);x.fillStyle='#08020f';x.fillRect(0,0,1080,190*k);x.fillRect(0,1920-430*k,1080,430*k);
+ const a=back((u.t-.45)*3);if(a>0){x.save();x.translate(540,330);const p=a*(1+.03*Math.sin(u.t*14));x.scale(p,p);TX(x,"WHO'S GOING DOWN?",0,0,100,'#fff',{max:960,st:28});x.restore()}}
 function result(){const t=G.t-G.over-1.35;if(t<0)return;const w=G.win,l=G.A[1-w.i],f=w.f;const g=x.createRadialGradient(540,700,80,540,700,1300);g.addColorStop(0,f.c);g.addColorStop(1,f.c2);x.fillStyle=g;x.fillRect(0,0,1080,1920);x.save();x.translate(540,700);x.rotate(t*.3);x.fillStyle='rgba(255,255,255,.13)';for(let i=0;i<14;i++){x.rotate(TAU/14);x.beginPath();x.moveTo(0,0);x.lineTo(-110,-1500);x.lineTo(110,-1500);x.fill()}x.restore();
  for(let i=0;i<70;i++){const y=((hr(i)*2000+t*(260+hr(i+4)*340))%2100)-90;x.save();x.translate(hr(i+30)*1080+Math.sin(t*3+i)*30,y);x.rotate(t*5+i);x.fillStyle=`hsl(${hr(i+77)*360},95%,65%)`;x.fillRect(-9,-6,18,12);x.restore()}
  x.fillStyle='rgba(10,2,30,.3)';x.beginPath();x.ellipse(540,965,300,34,0,0,TAU);x.fill();
@@ -81,12 +85,13 @@ function draw(){const t=G.t,c=G.cam;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
  if(t>3.8){bg(t);x.save();const sx=Math.sin(G.fr*2.1)*G.shake,sy=Math.cos(G.fr*2.7)*G.shake;x.translate(SCX+sx,SCY+sy);x.scale(c.z,c.z);x.translate(-c.x,-c.y);
   if(G.ult){x.fillStyle='rgba(10,2,30,.5)';x.fillRect(-2000,-2500,4000,4500)}
   stage();if(G.dark>0){x.fillStyle=G.fr%6<3?'rgba(120,0,30,.82)':'rgba(8,0,20,.9)';x.fillRect(-2500,-2800,5000,5000)}
+  if(G.fin)finbg();
   for(const s of G.sky)skyd(s);if(G.ult)ultd();for(const p of G.fx)if(p.ty!='pop'&&p.ty!='num'&&p.ty!='hit')fxd(p);
   const o=G.A[0].s=='atk'||G.ult?.who===0?[1,0]:[0,1];for(const i of o)fgt(G.A[i]);
   for(const p of G.pr){x.save();x.translate(p.x,p.y);x.rotate(Math.atan2(p.vy,p.vx));if(p.m.art=='case'||p.m.art=='rock')x.rotate(0);item(x,p.m.art,p.r,p.t);x.restore()}
   for(const p of G.fx)if(p.ty=='hit'||p.ty=='num')fxd(p);x.restore();
   if(G.dark>0)speed(540,850,'#fff',.8);else if(G.ult)speed(540,850,'#fff',.22);
-  hud();for(const p of G.fx)if(p.ty=='pop')fxd(p);
+  if(G.fin)fintx();else hud();if(!G.fin)for(const p of G.fx)if(p.ty=='pop')fxd(p);
   // off-screen marker
   for(const f of G.A){if(f.s=='dead')continue;const X=SCX+(f.x-c.x)*c.z,Y=SCY+(f.y-46-c.y)*c.z;if(X<-20||X>1100||Y<-20){const mx=cl(X,85,995),my=cl(Y,370,1250);circ(x,mx,my,62,'rgba(15,5,35,.8)',5);x.save();x.translate(mx,my);x.scale(.75,.75);fighter(x,f.id,{t,pose:'hurt',mood:'ko'});x.restore()}}
   const cd=[['3',4.45],['2',4.92],['1',5.39],['FIGHT!',5.86]];for(const[s,a]of cd){const q=t-a,L=s.length>1?.75:.45;if(q>0&&q<L){const k=1+1.6*Math.pow(1-cl(q*7),2);x.save();x.globalAlpha=cl((L-q)*7);x.translate(540,680);x.scale(k,k);TX(x,s,0,0,s.length>1?230:320,s.length>1?'#ffd84a':'#fff',{st:50});x.restore()}}

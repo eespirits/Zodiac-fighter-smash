@@ -1,1 +1,1 @@
-const POWER={"aries":0.815,"taurus":1.219,"gemini":0.6,"cancer":1.693,"leo":0.987,"virgo":1.15,"libra":0.785,"scorpio":1.508,"sagittarius":1.265,"capricorn":0.765,"aquarius":0.703,"pisces":1.193}
+const POWER={"aries":0.853,"taurus":1.29,"gemini":0.663,"cancer":1.143,"leo":1.078,"virgo":1.15,"libra":0.783,"scorpio":1.082,"sagittarius":1.414,"capricorn":0.859,"aquarius":0.828,"pisces":1.248}

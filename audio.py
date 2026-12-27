@@ -27,6 +27,8 @@ def crash():
     t=T(1.6);return np.diff(noise(1.6),append=0)*np.exp(-3*t)
 def boom(g=1):
     t=T(1.0);return (np.sin(2*np.pi*(36*t+20*(1-np.exp(-10*t))))*np.exp(-4.5*t)+.35*lp(noise(1.0),6)*np.exp(-12*t))*g
+def hb():
+    t=T(.2);return np.sin(2*np.pi*(52*t+2.5*(1-np.exp(-30*t))))*np.exp(-16*t)*np.minimum(1,t*300)
 def hit(v):
     t=T(.22);return np.tanh(3*(lp(noise(.22),4)*np.exp(-35*t)+np.sin(2*np.pi*((130-50*v)*t+7*(1-np.exp(-40*t))))*np.exp(-16*t)))*(.45+.4*v)
 def sweep(a,b,d,nz=0):
@@ -77,7 +79,7 @@ g=np.ones(L)
 for e in ev:
     if e['k'] in('cut',):i=int(e['t']*sr);g[i:i+int(1.45*sr)]*=.3
     if e['k'] in('smash','ko'):i=int(e['t']*sr);n=int(.6*sr);g[i:i+n]*=np.linspace(.2,1,n)
-i=int(over*sr);j=int((over+1.35)*sr);g[i:j]=0;mus*=g
+fin=next((e['t'] for e in ev if e['k']=='fin'),over);i=int(fin*sr);j=int((over+1.35)*sr);g[i:j]=0;mus*=g
 last={}
 for e in ev:
     k,t=e['k'],e['t']
@@ -97,6 +99,10 @@ for e in ev:
     elif k=='counter':add(sfx,t,lead(88,.5),.3);add(sfx,t,lead(95,.5),.2)
     elif k=='move'and e.get('k2')in('dash','upper','slam'):add(sfx,t+.12,sweep(250,1200,.25,.9),.5)
     elif k=='cut':add(sfx,t,boom(),.9);add(sfx,t,sweep(150,2000,1.35,.35),.3);add(mus,t,chord([40,47,52,58],1.4),.5);say('ultimate',t+.12)
+    elif k=='fin':
+        add(sfx,t,sweep(1200,120,.45,.5),.5);imp=next(e['t'] for e in ev if e['k']=='clash')
+        for d in(1.72,1.2,.76,.38,.1):add(sfx,imp-d,hb(),1.25);add(sfx,imp-d+.15,hb(),.8)
+        add(sfx,t+.5,np.linspace(.1,1,int(1.7*sr))*sweep(180,900,1.7,.3)[:int(1.7*sr)],.4)
     elif k=='beam':add(sfx,t,beam(),.55);add(sfx,t,boom(),.8)
     elif k=='spawn':add(sfx,t,sweep(300,1200,.3),.15)
 say('knockout',over+.06)
