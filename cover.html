@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id=c width=2160 height=2700></canvas><script src=power.js></script><script src=roster.js></script><script src=draw.js></script><script>
+const x=document.getElementById('c').getContext('2d');x.scale(2,2);const W=1080,H=1350,T=Math.PI*2,rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+let g=x.createRadialGradient(540,760,40,540,760,1000);[[0,'#fff6c8'],[.16,'#ffd24a'],[.38,'#ff7a2a'],[.62,'#c0246a'],[.85,'#43127a'],[1,'#160638']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(0,0,W,H);
+x.save();x.translate(540,760);for(let i=0;i<40;i++){const a=i/40*T+rnd(i)*.1,w=.02+rnd(i+50)*.045;x.fillStyle=`rgba(255,255,255,${.05+rnd(i+9)*.13})`;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a-w)*1500,Math.sin(a-w)*1500);x.lineTo(Math.cos(a+w)*1500,Math.sin(a+w)*1500);x.fill()}
+x.strokeStyle='rgba(255,244,200,.75)';for(const[r,l]of[[505,7],[405,4]]){x.lineWidth=l;x.beginPath();x.arc(0,0,r,0,T);x.stroke()}
+Object.values(ROSTER).forEach((f,i)=>{x.save();x.rotate(i/12*T+T/24);glyph(x,f.g,0,-455,74,'rgba(255,248,215,.9)');x.restore()});x.restore();
+// ground haze and rocks
+g=x.createLinearGradient(0,1050,0,1350);g.addColorStop(0,'rgba(30,5,60,0)');g.addColorStop(1,'rgba(20,3,45,.95)');x.fillStyle=g;x.fillRect(0,1000,W,350);
+const F=(id,X,Y,s,face,pose,rot=0)=>{x.save();x.translate(X,Y);x.save();x.globalAlpha=.55;const h=x.createRadialGradient(0,0,10,0,0,82*s);h.addColorStop(0,ROSTER[id].c);h.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=h;x.beginPath();x.arc(0,0,82*s,0,T);x.fill();x.restore();x.rotate(rot);x.scale(s*face,s);fighter(x,id,{t:1.3+X*.01,pose,p:1,mood:'atk',tail:id=='scorpio'?.5:0});x.restore()};
+const I=(a,X,Y,r,q)=>{x.save();x.translate(X,Y);x.rotate(q);item(x,a,r,1);x.restore()};
+F('sagittarius',165,625,1.55,1,'spread',-.12);F('aquarius',405,590,1.5,1,'up',-.05);F('capricorn',675,590,1.5,-1,'up',.05);F('pisces',915,625,1.55,-1,'spread',.12);
+F('taurus',125,850,1.7,1,'spread',-.05);F('virgo',955,850,1.7,-1,'spread',.05);F('libra',330,810,1.65,1,'spread');F('cancer',750,810,1.65,-1,'spread');F('gemini',540,775,1.75,1,'up');
+F('scorpio',185,1120,2.2,1,'spread',-.06);F('aries',865,1120,2.35,-1,'spread',.06);F('leo',555,1110,2.75,1,'spread');
+[['fire',1010,1000,30,.4],['star',55,985,32,.3],['mail',1030,730,26,.3],['rock',70,1290,34,.5],['venom',350,1290,28,.2],['sun',740,1290,30,.3],['bolt',540,600,34,.2],['heart',45,735,26,-.3]].forEach(a=>I(...a));
+for(let i=0;i<90;i++){const a=rnd(i)*T,r=230+rnd(i+7)*620,s=2+rnd(i+3)*6;x.fillStyle=['#fff','#ffe27a','#ffb14a'][i%3];x.globalAlpha=.85;x.beginPath();x.arc(540+Math.cos(a)*r,800+Math.sin(a)*r,s*.7,0,T);x.fill()}x.globalAlpha=1;
+// logo
+const L=(s,X,Y,z,cs,max)=>{x.save();x.translate(X,Y);x.transform(1,0,-.12,1,0,0);x.font=`900 ${z}px Inter`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';const w=x.measureText(s).width;if(w>max)x.scale(max/w,1);x.strokeStyle='#14042e';x.lineWidth=z*.27;x.strokeText(s,0,z*.05);x.strokeStyle='#fff';x.lineWidth=z*.12;x.strokeText(s,0,0);x.strokeStyle='#14042e';x.lineWidth=z*.05;x.strokeText(s,0,0);const q=x.createLinearGradient(0,-z*.4,0,z*.4);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));x.fillStyle=q;x.fillText(s,0,0);x.restore()};
+x.save();x.translate(540,235);x.rotate(-.045);L('SUPER',-250,-172,84,['#fff','#bfe9ff'],420);L('SMASH',0,138,215,['#fff7b0','#ffc21f','#ff4a1f'],930);L('ZODIAC',0,-58,160,['#fff','#e2b8ff','#8d3bff'],860);x.restore();
+</script>
