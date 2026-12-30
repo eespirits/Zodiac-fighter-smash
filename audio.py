@@ -47,13 +47,12 @@ def say(w,t,g=1):
     for k,(d,a2) in enumerate([(.07,.22),(.13,.15),(.21,.1),(.31,.06)]):add(voc,t+d,lp(s,6),a2*g)
 over=S['over'];go=5.86;b=60/152;ev=S['ev']
 # opening
-t=T(.45);add(sfx,0,sweep(90,500,.45,.5),.5)
-for tt in(.45,1.6):add(sfx,tt,boom(),.9);add(mus,tt,chord([40,47,52,59],1.1),.55);add(mus,tt,crash(),.12)
-add(sfx,2.65,boom(),1.1);add(mus,2.65,chord([40,47,52,55,59,64],1.5),.7);add(mus,2.65,crash(),.2);add(sfx,3.75,sweep(200,1500,.5,.7),.5)
-for i in range(6):add(mus,.45+i*b*.94,kick(),.5)
+V=S['start'];dA=C[W.index(S['a'])];tV=V+dA[1]-dA[0]-.08;tB=tV+.75
+add(sfx,V,boom(),1.1);add(mus,V,chord([40,47,52,55,59,64],1.5),.7);add(mus,V,crash(),.2);add(sfx,tV,boom(),.9);add(sfx,tB,boom(),.9);add(mus,tB,chord([40,47,52,59],1.1),.5);add(sfx,3.75,sweep(200,1500,.5,.7),.5)
+for i in range(6):add(mus,V+i*b*.94,kick(),.5)
 for tt in(4.45,4.92,5.39):add(sfx,tt,lead(64,.25),.35)
 add(sfx,go,lead(76,.6),.4);add(mus,go,crash(),.3)
-say(S['a'],.5);say(S['b'],1.65);say('versus',2.68)
+say(S['a'],V);say('versus',tV);say(S['b'],tB)
 for w,tt in zip(('three','two','one','fight'),(4.42,4.89,5.36,5.83)):say(w,tt)
 # battle theme (original), E minor, 8-bar loop
 R=[40,40,36,38,40,40,43,35];CH=[[52,55,59],[52,55,59],[48,52,55],[50,54,57],[52,55,59],[52,55,59],[55,59,62],[47,51,54]]
@@ -78,6 +77,7 @@ for k in range(bars//8+1):
 g=np.ones(L)
 for e in ev:
     if e['k'] in('cut',):i=int(e['t']*sr);g[i:i+int(1.45*sr)]*=.3
+    if e['k']=='hl':i=int(e['t']*sr);z=next((q['t'] for q in ev if q['k']=='hlend' and q['t']>e['t']),e['t']+2);g[i:int(z*sr)]*=.32
     if e['k'] in('smash','ko'):i=int(e['t']*sr);n=int(.6*sr);g[i:i+n]*=np.linspace(.2,1,n)
 fin=next((e['t'] for e in ev if e['k']=='fin'),over);i=int(fin*sr);j=int((over+1.35)*sr);g[i:j]=0;mus*=g
 last={}
@@ -103,6 +103,7 @@ for e in ev:
         add(sfx,t,sweep(1200,120,.45,.5),.5);imp=next(e['t'] for e in ev if e['k']=='clash')
         for d in(1.72,1.2,.76,.38,.1):add(sfx,imp-d,hb(),1.25);add(sfx,imp-d+.15,hb(),.8)
         add(sfx,t+.5,np.linspace(.1,1,int(1.7*sr))*sweep(180,900,1.7,.3)[:int(1.7*sr)],.4)
+    elif k=='hl':add(sfx,t,sweep(1500,140,.5,.45),.5);add(sfx,t+.06,boom(),.7);add(sfx,t+.12,lead(76,.5),.22);add(sfx,t+.24,lead(83,.7),.22)
     elif k=='beam':add(sfx,t,beam(),.55);add(sfx,t,boom(),.8)
     elif k=='spawn':add(sfx,t,sweep(300,1200,.3),.15)
 say('knockout',over+.06)
@@ -117,24 +118,8 @@ for i in range(9):
 for i,m in enumerate([76,80,83,88,83,80]*2):
     if v+(5+i*.5)*b<D-.3:add(mus,v+(5+i*.5)*b,lead(m,.2),.12)
 say(S['win'],v+.12);say('wins',v+.12+(C[W.index(S['win'])][1]-C[W.index(S['win'])][0])+.02)
-# title opening, placed in front of everything above
-I=S.get('intro',0);n0=int(I*sr);body=(mus,sfx,voc);mus,sfx,voc=(np.zeros(L) for _ in range(3))
-if I:
-    s1,s2,s3=.72,1.4,2.1
-    add(sfx,0,boom(),.7);add(sfx,0,sweep(200,1500,.7,.6),.45)
-    for i in range(11):add(sfx,.05+i*.034,sweep(500+i*60,1100+i*90,.09),.16)
-    add(sfx,.46,lead(76,.4),.25);add(mus,0,chord([40,47,52],.7),.35)
-    for i in range(16):add(mus,.1+i*.037,snare(),.05+.02*i)
-    for tt,ms,gg in((s1,[40,47,52,55],.6),(s2,[36,48,52,55,60],.65),(s3,[38,50,54,57,62,66],.9)):
-        add(sfx,tt-.12,sweep(1600,200,.14,.7),.45);add(sfx,tt,boom(),1.1);add(sfx,tt,hit(1),.7);add(mus,tt,chord(ms,1.1 if tt==s3 else .65),gg);add(mus,tt,lead(ms[-1]+12,.6),.16);add(mus,tt,crash(),.25);add(mus,tt,kick(),.8)
-    t=T(.8);add(sfx,s3+.03,lp(noise(.8),5)*np.exp(-3.5*t)*np.minimum(1,t*30),.6);add(sfx,2.7,sweep(300,2500,.32,.5),.35)
-    tr=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','sfx/title.mp3','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,'<f4')
-    for a,z,tt in((0,.95,s1-.05),(1.04,1.93,s2-.03),(2.0,3.15,s3-.03)):
-        s=tr[int(a*sr):int(z*sr)].copy();s/=abs(s).max();s[:300]*=np.linspace(0,1,300);s[-2000:]*=np.linspace(1,0,2000);s=np.tanh(s*1.7);add(voc,tt,s)
-        for d,g2 in((.07,.22),(.13,.15),(.21,.1)):add(voc,tt+d,lp(s,6),g2)
-def join(h,b):
-    r=np.concatenate([np.zeros(n0),b]);r[:len(h)]+=h;return r
-mus,sfx,voc=(join(h,b) for h,b in zip((mus,sfx,voc),body));N+=n0
+# the video starts at sim time V, on the VS screen
+n0=int(V*sr);mus,sfx,voc=(q[n0:] for q in(mus,sfx,voc));N-=n0
 env=np.convolve(np.abs(voc),np.ones(4000)/4000,'same');mix=(mus*.8+sfx*.8)*(1-.55*np.minimum(1,env*5))+voc*.95
 mix=np.tanh(mix[:N]*1.05);n=int(.15*sr);mix[-n:]*=np.linspace(1,0,n);mix*=.92/abs(mix).max()
 w=wave.open('out/audio.wav','wb');w.setparams((1,2,sr,N,'NONE',''));w.writeframes((mix*32767).astype('<i2').tobytes());print('audio',D,'finite',np.isfinite(mix).all())
