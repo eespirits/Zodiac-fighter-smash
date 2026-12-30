@@ -1,9 +1,9 @@
-{"pee":{"title":"Weak Bladder","lines":[
+{"pee":{"title":"Weak Bladder","hold":{"4":1.0},"lines":[
  [[0.10,1.95,"Mi haffi *pee.*"]],
  [[2.50,4.75,"Mi haffi pee *BAD* bad."]],
  [[5.14,6.70,"Mi *nuh* haffi pee."]],
  [[6.98,8.24,"Every time mi pee,"],[8.24,9.85,"mi get a *treat.*"]],
- [[10.00,11.50,"So mi go inna di box."],[11.50,13.00,"*Nutten* come out."]],
+ [[11.50,13.00,"*Nutten* come out."]],
  [[13.18,14.00,"Mommy seh:"],[14.00,15.03,"Good girl!","mommy"]],
  [[15.78,17.12,"Three o'clock a mawnin,"],[17.12,18.72,"mi wake up *Daddy.*"]],
  [[18.88,20.70,"Him haffi stan' up and *clap.*"],[20.70,22.30,"Inna him *drawers.*"]],
@@ -26,17 +26,17 @@
  [[26.16,26.95,"Him seh:"],[26.95,28.42,"Check di dash cam.","puppy"]],
  [[28.66,29.90,"Mommy *check it.*"]],
  [[30.08,30.96,"*BLOUSE AN' SK—*"]]]},
-"groom":{"title":"Fresh Groom","draft":true,"lines":[
- [[0,1.7,"Mommy seh mi *dirty.*"]],
- [[2,3.2,"Mi *nuh* dirty."]],
- [[3.5,4.6,"Mi *TAN.*"]],
- [[5,6,"One hour ago,"],[6,7.7,"mi just come from *groomer.*"]],
- [[8,8.8,"Mommy seh:"],[8.8,10.8,"Stay clean till three o'clock!","mommy"]],
- [[11,12,"Mi siddung."],[12,13.2,"Mi *nuh* move."]],
- [[13.5,15.6,"Den mi see one likkle *puddle.*"]],
- [[16,17.4,"Mi put in *one toe.*"]],
- [[17.7,19.3,"Di toe *CARRY* mi!"]],
- [[19.6,20.8,"Mi fix it, doh."],[20.8,22.2,"Mi fin' di *flour.*"]],
- [[22.5,23.3,"Mommy seh:"],[23.3,24.8,"Look how yuh clean!","mommy"]],
- [[25.1,26.8,"Den *rain* start fall."]],
- [[27.1,28,"*BLOUSE AN' SK—*"]]]}}
+"groom":{"title":"Fresh Groom","lines":[
+ [[0.10,1.60,"Mommy seh mi *dirty.*"]],
+ [[2.26,3.24,"Mi *nuh* dirty."]],
+ [[3.84,5.08,"Mi *TAN.*"]],
+ [[5.22,6.32,"One hour ago,"],[6.32,8.40,"mi just come from *groomer.*"]],
+ [[8.52,9.50,"Mommy seh:"],[9.50,11.70,"Stay clean till three o'clock!","mommy"]],
+ [[11.78,12.90,"Mi siddung."],[12.90,14.33,"Mi *nuh* move."]],
+ [[14.35,16.85,"Den mi see one likkle *puddle.*"]],
+ [[16.95,18.55,"Mi put in *one toe.*"]],
+ [[18.80,20.35,"Di toe *CARRY* mi!"]],
+ [[20.50,21.70,"Mi fix it, doh."],[21.70,23.15,"Mi fin' di *flour.*"]],
+ [[23.22,24.12,"Mommy seh:"],[24.12,25.78,"Look how yuh clean!","mommy"]],
+ [[25.95,27.88,"Den *rain* start fall."]],
+ [[28.00,28.96,"*BLOUSE AN' SK—*"]]]}}

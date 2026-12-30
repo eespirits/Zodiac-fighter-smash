@@ -1,6 +1,6 @@
-// node render.js <skit> [--still t1,t2,..] [--mid] [--lead poodle]   (--mid = one still from the middle of every shot)
+// node render.js <skit> [--still t1,t2,..] [--mid] [--lead cat]   (--mid = one still from the middle of every shot)
 const{chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');
-(async()=>{const v=process.argv.slice(2),n=v[0],arg=k=>{const i=v.indexOf(k);return i<0?null:v[i+1]},tm=JSON.parse(fs.readFileSync(`out/${n}.json`)),kind=arg('--lead')||'cat';
+(async()=>{const v=process.argv.slice(2),n=v[0],arg=k=>{const i=v.indexOf(k);return i<0?null:v[i+1]},tm=JSON.parse(fs.readFileSync(`out/${n}.json`)),kind=arg('--lead')||'poodle';
  const all=[],launch=async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});all.push(b);return b},mk=async()=>{const p=await(await launch()).newPage(); // one browser per worker: a shared one renders on a single core
  p.on('pageerror',e=>{console.log('PAGE ERROR',e.message);process.exit(1)});await p.evaluate(f=>{window.FONT=f},'data:font/woff2;base64,'+fs.readFileSync('src/lilita.woff2','base64'));await p.addScriptTag({path:'out/app.js'});p.info=await p.evaluate(([n,t,k])=>init(n,t,k),[n,tm,kind]);return p};
  const get=async(p,f)=>Buffer.from((await p.evaluate(f=>draw(f),f)).slice(23),'base64'),total=Math.round(tm.dur*30);
