@@ -1,4 +1,6 @@
-# Ten skits for Duchess the poodle
+# Ten skits for Duchess
+
+> Written for a poodle. The lead is now a cat, so adapt the dog jokes before rendering. Skits 5, 7 and 9 are done: final lines are in `skits.json`.
 
 Duchess is a vain, snow-white poodle with a thick Jamaican accent who lies badly. Around her: Mommy, Daddy, and a guest or two.
 
