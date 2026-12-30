@@ -10,7 +10,8 @@ A separate project from the zodiac fights. The zodiac rules in the parent folder
 - Saved for a later batch (offer these before writing new ones): 1, 2, 3, 4, 6, 8, 10. The user approves each batch before rendering.
 - Voice: ElevenLabs "Annakay" (RRIjxt3K1iKEkfsLGRXU), eleven_v4, one take per skit, one line per paragraph with `[pause]`. Claude's pick; the user has not confirmed it.
 - `pee` reuses a take recorded for a cat, with the litter-box line cut. The dog version ("So mi lif' mi leg", "Rain a fall. Daddy a sleep stan' up") was never recorded: ElevenLabs' free plan was busy.
-- Posting channel is not decided. Ask; do not assume the zodiac channel.
+- Buffer: skits go to the TikTok channel named **eespirits** (user, 2026-12-30). Look it up by name; if missing, ask. Cover `thumbnailOffset` 1000 ms, AI-generated switch off, caption ends `Voice: elevenlabs.io`. Save as drafts; publish only when the user asks.
+- 2026-12-30: `groom` published on request; `puppy` and `pee` saved as drafts in Buffer.
 - `results.md` gets one row per posted video, so later skits follow what works.
 
 ## Making a video
