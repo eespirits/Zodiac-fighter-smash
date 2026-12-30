@@ -10,8 +10,11 @@ for li,l in enumerate(L):
     t0=t;t+=S.get('hold',{}).get(str(li),0) # hold = silent beat on screen before the line
     s0,e0=l[0][0],l[-1][1];ch=[]
     for c in l:
-        i,j=int(c[0]*sr),min(int(c[1]*sr),len(a));who=c[3] if len(c)>3 else None
-        seg=(deep if who=='puppy' and deep is not None else a)[i:j].copy();k=min(300,len(seg)//2)
+        i,j=int(c[0]*sr),int(c[1]*sr);who=c[3] if len(c)>3 else None
+        src=deep if who=='puppy' and deep is not None else a
+        if len(c)>4: # 5th item = another take: audio/<name>.mp3, matched to this skit's voice level
+            src=load(f'audio/{c[4]}.mp3');src=src*np.percentile(np.abs(a),99.5)/np.percentile(np.abs(src),99.5)
+        seg=src[i:j].copy();k=min(300,len(seg)//2)
         if k:seg[:k]*=np.linspace(0,1,k);seg[-k:]*=np.linspace(1,0,k)
         o=int((t+c[0]-s0)*sr);out[o:o+len(seg)]+=seg;ch.append(dict(s=t+c[0]-s0,text=c[2],who=who))
     lines.append(dict(start=t0,end=t+e0-s0,chunks=ch));t+=e0-s0+GAP

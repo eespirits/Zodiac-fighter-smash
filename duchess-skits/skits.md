@@ -4,7 +4,7 @@
 
 Duchess is a vain, snow-white poodle with a thick Jamaican accent who lies badly. Around her: Mommy, Daddy, and a guest or two.
 
-Every script follows the shape of the reference: accusation, denial, first joke, one rule, three breaks, the lie, the proof, a cut mid-word. The closer is "Blouse an' sk—": "blouse and skirt" is the clean Jamaican exclamation, so she gets cut off as if it were rude.
+Every script follows the shape of the reference: accusation, denial, first joke, one rule, three breaks, the lie, the proof, a last shout. The closer is "Bombaclat!", said in full.
 
 **My three picks: 1, 2 and 3.** They test three different things: food and family, her personality, and physical comedy.
 
@@ -26,7 +26,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Mommy come home. She seh: Who eat mi oxtail? | Mommy opens the pot. One bone. Counter 0 |
 | 11 | Granny hungry, yuh know. | Halo. Duchess points a paw at Granny |
 | 12 | But Granny neva did a sleep. | Granny opens one eye and holds up her phone, recording |
-| 13 | Blouse an' sk— | Eyes huge, cut to black mid-word |
+| 13 | Bombaclat! | Eyes huge, cut to black mid-word |
 
 ## 2. Mi A French
 
@@ -46,7 +46,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | She open it. | Result: 2% POODLE. 98% YARD DOG |
 | 11 | Den mi real fahda show up. | Door opens: scruffy brown dog, same pom-pom hair, string vest |
 | 12 | Him seh: Wah gwaan, Precious? | She shrinks. Tag: REAL NAME: PRECIOUS |
-| 13 | Blouse an' sk— | Beret falls off, cut mid-word |
+| 13 | Bombaclat! | Beret falls off, cut mid-word |
 
 ## 3. Mi Leg Bruk
 
@@ -66,7 +66,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Den mi see a squirrel. | A squirrel stops in front of the stroller |
 | 11 | Mi leg get betta. | Full sprint, backflip over the fence, slow motion |
 | 12 | Mommy seh: Duchess. Bath. Now. | Mommy and Daddy stare, holding a towel |
-| 13 | Blouse an' sk— | Mid-air freeze over the tub, cut mid-word |
+| 13 | Bombaclat! | Mid-air freeze over the tub, cut mid-word |
 
 ## 4. Guard Dog
 
@@ -86,7 +86,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Daddy wake up. Him seh: Duchess! Weh di TV? | Morning, empty room, echo |
 | 11 | Mi neva see nobody. | Halo, alone on bare floor |
 | 12 | Daddy check di doorbell camera. | Doorbell camera: a selfie of her and Trevor |
-| 13 | Blouse an' sk— | Cut mid-word |
+| 13 | Bombaclat! | Cut mid-word |
 
 ## 5. A Di Puppy Do It
 
@@ -106,7 +106,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Den di puppy talk. | Puppy opens his eyes |
 | 11 | Him seh: Check di dash cam. | Tiny puppy, extremely deep voice |
 | 12 | Mommy check it. | Dash cam: Duchess driving, sunglasses, head out the window |
-| 13 | Blouse an' sk— | Cut mid-word |
+| 13 | Bombaclat! | Cut mid-word |
 
 ## 6. Boss Lady
 
@@ -126,7 +126,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Mommy seh: Duchess! Get dung off a di table! | Mommy bursts in |
 | 11 | Mi look pon har. Long. | Slowly slides glasses down |
 | 12 | Mi seh: Mommy. Siddung. Mek wi talk. | Slides over an envelope: YOU'RE FIRED |
-| 13 | Mommy seh: Blouse an' sk— | Mommy's face, cut mid-word |
+| 13 | Mommy seh: Bombaclat! | Mommy's face, cut mid-word |
 
 ## 7. Weak Bladder
 
@@ -146,7 +146,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Mommy carry mi go a di vet. | Vet with clipboard |
 | 11 | Mi seh: Doc, a mi bladder. | Halo |
 | 12 | Den di vet do a X-ray. | X-ray: belly full of bone-shaped biscuits |
-| 13 | Blouse an' sk— | Cut mid-word |
+| 13 | Bombaclat! | Cut mid-word |
 
 ## 8. Mi Nuh Pon Di Couch
 
@@ -166,7 +166,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Mommy seh: Yuh did deh pon mi couch? | Mommy in the doorway. Duchess alone on the floor |
 | 11 | Mi seh: Mommy, mi woulda neva. | Halo |
 | 12 | Di goat seh: Party done? | Couch cushion lifts. The goat looks out |
-| 13 | Blouse an' sk— | Cut mid-word |
+| 13 | Bombaclat! | Cut mid-word |
 
 ## 9. Fresh Groom
 
@@ -186,7 +186,7 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Mi fix it, doh. Mi fin' di flour. | Rolls in flour. White again |
 | 11 | Mommy seh: Look how yuh clean! | Photo pose, halo. Mommy smiles |
 | 12 | Den rain start fall. | Thunder. Rain. Flour turns to dough |
-| 13 | Blouse an' sk— | The photo: family smiling, one giant dumpling. Cut mid-word |
+| 13 | Bombaclat! | The photo: family smiling, one giant dumpling. Cut mid-word |
 
 ## 10. Mi Nuh Bark
 
@@ -206,4 +206,4 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 10 | Mi seh: Mi neva mek a soun'. | Halo |
 | 11 | But Miss Ivy record mi. | Miss Ivy holds up a phone: remix, one million views |
 | 12 | Now mi have concert Friday. | Crowd outside with signs: WE LOVE DUCHESS |
-| 13 | Miss Ivy seh: Blouse an' sk— | Tour poster: ONE NIGHT ONLY, NEXT TO MISS IVY'S HOUSE. Her face |
+| 13 | Miss Ivy seh: Bombaclat! | Tour poster: ONE NIGHT ONLY, NEXT TO MISS IVY'S HOUSE. Her face |

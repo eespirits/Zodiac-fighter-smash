@@ -4,7 +4,8 @@ A separate project from the zodiac fights. The zodiac rules in the parent folder
 - Main character: Duchess, a vain white **poodle** with a pink bow (the user confirmed poodle on 2026-12-30). A cat version exists as `--lead cat`; do not use it unless asked.
 - Family: Mommy (orange head wrap, yellow top), Daddy (beard, vest, heart drawers), a puppy, the vet.
 - Format: vertical low-poly 3D comedy skit, about 30 s, first-person Jamaican patois voiceover, big captions. Study in `reference.md`.
-- Borrow the format, not the reference's cat, names, diet plot, "bombocl—" closer or follow-button overlay. Our closer is "Blouse an' sk—".
+- Borrow the format, not the reference's cat, names, diet plot or follow-button overlay.
+- Closer: Duchess says "Bombaclat!" in full (user's choice, 2026-12-30; "Blouse an' sk—" confused them). Three deliveries are in `audio/bombaclat.mp3`.
 - Batch 1, approved 2026-12-30: 7 Weak Bladder (`pee`), 5 A Di Puppy Do It (`puppy`), 9 Fresh Groom (`groom`).
 - Saved for a later batch (offer these before writing new ones): 1, 2, 3, 4, 6, 8, 10. The user approves each batch before rendering.
 - Voice: ElevenLabs "Annakay" (RRIjxt3K1iKEkfsLGRXU), eleven_v4, one take per skit, one line per paragraph with `[pause]`. Claude's pick; the user has not confirmed it.
