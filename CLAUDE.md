@@ -1,6 +1,6 @@
 # Zodiac Fighters: working rules
 - Render a fight with `./fight.sh <sign> <sign>`; output lands in `out/`.
-- Buffer: every new zodiac video goes to the TikTok channel named **eespirits** (changed 2026-12-29; it was superzodiacsmash before). Look it up by name with `list_channels` each time. If it is missing or disconnected, stop and ask; never fall back to another channel.
+- Buffer: every new zodiac video goes to the TikTok channel named **superzodiacsmash** (changed 2026-12-31). Look it up by name with `list_channels` each time. If it is missing or disconnected, stop and ask; never fall back to another channel.
 - Keep TikTok's AI-generated switch off on each post (`metadata.tiktok.isAiGenerated: false`).
 - Cover: always set the video's `thumbnailOffset` to the VS screen: 1000 ms (videos made before 2026-12-30 use 6300 ms with the title opening, 3300 ms without). Buffer drops it when a post is copied or its video is re-attached, so check it again after either.
 - Save as a **draft** only. Never queue, schedule or publish unless the user asks for it.
