@@ -3,10 +3,11 @@
 - Buffer: every new zodiac video goes to the TikTok channel named **superzodiacsmash** (changed 2026-12-31). Look it up by name with `list_channels` each time. If it is missing or disconnected, stop and ask; never fall back to another channel.
 - Keep TikTok's AI-generated switch off on each post (`metadata.tiktok.isAiGenerated: false`).
 - Cover: always set the video's `thumbnailOffset` to the VS screen: 1000 ms (videos made before 2026-12-30 use 6300 ms with the title opening, 3300 ms without). Buffer drops it when a post is copied or its video is re-attached, so check it again after either.
-- Save as a **draft** only. Never queue, schedule or publish unless the user asks for it.
+- Save as a **draft** by default. When the user says to post, queue or schedule a video, do it straight away without asking again; never publish one they haven't told you to post.
 - End captions with `Voice: elevenlabs.io` (the announcer is an ElevenLabs voice).
 - Keep this project separate: no characters, jokes or styles from the user's other projects.
 - Every video opens directly on the VS screen (first frame included), no title opening. `intro.js`, `logo.py` and `logo.js` hold the retired title.
 - Each fighter's two trait moves (the ones with `say` in `roster.js`) play once in slow motion with a zoom and their trait line. The final knockout keeps its own slow-motion finish.
 - Viewers leave after about 6 to 8 seconds, so prefer a seed whose first highlight lands early.
 - Fighters, music and stage stay original: no Nintendo characters, logos or music.
+- Format since 2026-12-31: one life each, about 26s in total, first trait move about 3s in, finisher unlocks after all four trait moves, end card says "Tag a <winner>!". Captions ask viewers to tag someone.

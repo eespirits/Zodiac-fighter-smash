@@ -47,7 +47,7 @@ function hud(){const t=G.t,k=back((t-4.6)*3);if(k<=0)return;x.save();x.translate
   poly(x,[[18,0],[430,0],[412,150],[0,150]],'rgba(18,10,31,.88)',0);poly(x,[[18,0],[34,0],[16,150],[0,150]],f.f.c,0);
   x.save();x.beginPath();x.rect(20,-60,160,208);x.clip();x.translate(98,84);x.scale(1.15,1.15);fighter(x,f.id,{t:t+i,pose:'idle',mood:f.s=='hurt'||f.s=='dead'?'ko':'',sil:0});x.restore();
   TX(x,f.f.n,290,30,34,f.f.c,{max:215,st:0});const h=cl(p/140);TX(x,f.s=='dead'?'KO':p+'%',290,86,72,f.s=='dead'?'#ff4d4d':`hsl(${50-50*h},100%,${100-45*h}%)`,{st:12,max:215});
-  for(let j=0;j<2;j++)circ(x,205+j*30,132,10,j<f.st?f.f.c:'#443a55',3);
+  for(let j=0;j<1;j++)circ(x,205+j*30,132,10,j<f.st?f.f.c:'#443a55',3);
   x.fillStyle='#352a48';x.fillRect(270,124,140,16);x.fillStyle=f.meter>=100?(G.fr%10<5?'#fff':'#ffd84a'):'#ffd84a';x.fillRect(270,124,1.4*Math.min(100,f.meter),16);
   x.restore()});x.restore();
  if(G.hl)return;x.save();x.translate(0,(k-1)*300);const[a,b]=G.A;TX(x,a.f.n,460,205,70,a.f.c,{al:'right',max:380});TX(x,b.f.n,620,205,70,b.f.c,{al:'left',max:380});TX(x,'VS',540,207,44,'#fff');TX(x,'WHO YOU GOT?',540,275,38,'#ffe9b0',{st:10});x.restore()}
@@ -84,7 +84,7 @@ function result(){const t=G.t-G.over-1.35;if(t<0)return;const w=G.win,l=G.A[1-w.
  x.save();x.translate(900,900);x.scale(-1.5,1.5);fighter(x,l.id,{t,pose:'clap',mood:'',blink:t%2<.12});x.restore();
  const k=back(t*2.6);x.save();x.translate(500,735+(1-k)*900);x.scale(3.6,3.6);fighter(x,w.id,{t,pose:'cheer',mood:'win'});x.restore();
  x.save();x.translate(540,225);const q=1+2.5*Math.pow(1-cl(t*4),2);x.scale(q,q);TX(x,f.n+' WINS!',0,0,140,'#fff',{max:960,st:34});x.restore();if(t>.4){x.globalAlpha=cl((t-.4)*5);TX(x,f.win,540,335,48,'#ffe9b0',{max:880,st:14});x.globalAlpha=1}
- if(t>1.1){const a=back((t-1.1)*3);x.save();x.translate(540,1095);x.scale(a,a);TX(x,'WHO FIGHTS NEXT?',0,0,86,'#ffd84a',{max:900,st:24});TX(x,'comment 2 signs',0,72,46,'#fff',{st:14});x.restore();Object.keys(ROSTER).forEach((id,i)=>{const a=back((t-1.3-i*.05)*4);if(a<=0)return;const X=130+(i%6)*150,Y=1290+(i/6|0)*160;x.save();x.translate(X,Y);x.scale(a,a);x.beginPath();x.arc(0,0,66,0,TAU);x.fillStyle='rgba(15,5,35,.55)';x.fill();x.save();x.scale(.8,.8);fighter(x,id,{t:t+i,pose:'idle',mood:id==w.id?'win':''});x.restore();TX(x,ROSTER[id].n,0,70,23,ROSTER[id].c,{max:140,st:8});x.restore()})}
+ if(t>1.1){const a=back((t-1.1)*3);x.save();x.translate(540,1095);x.scale(a,a);TX(x,'TAG '+(/^[AEIOU]/.test(f.n)?'AN ':'A ')+f.n+'!',0,0,92,'#ffd84a',{max:900,st:24});TX(x,'or comment the next 2 signs',0,72,46,'#fff',{max:900,st:14});x.restore();Object.keys(ROSTER).forEach((id,i)=>{const a=back((t-1.3-i*.05)*4);if(a<=0)return;const X=130+(i%6)*150,Y=1290+(i/6|0)*160;x.save();x.translate(X,Y);x.scale(a,a);x.beginPath();x.arc(0,0,66,0,TAU);x.fillStyle='rgba(15,5,35,.55)';x.fill();x.save();x.scale(.8,.8);fighter(x,id,{t:t+i,pose:'idle',mood:id==w.id?'win':''});x.restore();TX(x,ROSTER[id].n,0,70,23,ROSTER[id].c,{max:140,st:8});x.restore()})}
  if(t<.2){x.fillStyle=`rgba(255,255,255,${1-t*5})`;x.fillRect(0,0,1080,1920)}}
 function draw(){const t=G.t,c=G.cam;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';
  if(G.over&&t-G.over>1.35)return result();
@@ -100,7 +100,7 @@ function draw(){const t=G.t,c=G.cam;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
   if(G.fin)fintx();else hud();if(G.hl)hltx();if(!G.fin)for(const p of G.fx)if(p.ty=='pop')fxd(p);
   // off-screen marker
   for(const f of G.A){if(f.s=='dead')continue;const X=SCX+(f.x-c.x)*c.z,Y=SCY+(f.y-46-c.y)*c.z;if(X<-20||X>1100||Y<-20){const mx=cl(X,85,995),my=cl(Y,370,1250);circ(x,mx,my,62,'rgba(15,5,35,.8)',5);x.save();x.translate(mx,my);x.scale(.75,.75);fighter(x,f.id,{t,pose:'hurt',mood:'ko'});x.restore()}}
-  const cd=[['3',4.45],['2',4.92],['1',5.39],['FIGHT!',5.86]];for(const[s,a]of cd){const q=t-a,L=s.length>1?.75:.45;if(q>0&&q<L){const k=1+1.6*Math.pow(1-cl(q*7),2);x.save();x.globalAlpha=cl((L-q)*7);x.translate(540,680);x.scale(k,k);TX(x,s,0,0,s.length>1?230:320,s.length>1?'#ffd84a':'#fff',{st:50});x.restore()}}
+  const cd=[['FIGHT!',4.42]];for(const[s,a]of cd){const q=t-a,L=s.length>1?.75:.45;if(q>0&&q<L){const k=1+1.6*Math.pow(1-cl(q*7),2);x.save();x.globalAlpha=cl((L-q)*7);x.translate(540,680);x.scale(k,k);TX(x,s,0,0,s.length>1?230:320,s.length>1?'#ffd84a':'#fff',{st:50});x.restore()}}
   if(G.cut)cutin();
   if(G.flash>0){x.fillStyle=`rgba(255,255,255,${G.flash*2})`;x.fillRect(0,0,1080,1920)}
   if(G.over){const q=t-G.over,k=1+2*Math.pow(1-cl(q*5),2);x.save();x.translate(540,700);x.rotate(-.06);x.scale(k,k);TX(x,'KNOCKOUT!',0,0,185,'#ffd84a',{max:880,st:44});x.restore()}}

@@ -45,15 +45,14 @@ def say(w,t,g=1):
     a,b=C[W.index(w)];s=raw[int(a*sr):int(b*sr)].copy();s/=abs(s).max();n=300;s[:n]*=np.linspace(0,1,n);s[-n:]*=np.linspace(1,0,n);s=np.tanh(s*1.7)
     add(voc,t,s,g)
     for k,(d,a2) in enumerate([(.07,.22),(.13,.15),(.21,.1),(.31,.06)]):add(voc,t+d,lp(s,6),a2*g)
-over=S['over'];go=5.86;b=60/152;ev=S['ev']
+over=S['over'];go=4.42;b=60/152;ev=S['ev']
 # opening
 V=S['start'];dA=C[W.index(S['a'])];tV=V+dA[1]-dA[0]-.08;tB=tV+.75
 add(sfx,V,boom(),1.1);add(mus,V,chord([40,47,52,55,59,64],1.5),.7);add(mus,V,crash(),.2);add(sfx,tV,boom(),.9);add(sfx,tB,boom(),.9);add(mus,tB,chord([40,47,52,59],1.1),.5);add(sfx,3.75,sweep(200,1500,.5,.7),.5)
 for i in range(6):add(mus,V+i*b*.94,kick(),.5)
-for tt in(4.45,4.92,5.39):add(sfx,tt,lead(64,.25),.35)
 add(sfx,go,lead(76,.6),.4);add(mus,go,crash(),.3)
 say(S['a'],V);say('versus',tV);say(S['b'],tB)
-for w,tt in zip(('three','two','one','fight'),(4.42,4.89,5.36,5.83)):say(w,tt)
+say('fight',4.4)
 # battle theme (original), E minor, 8-bar loop
 R=[40,40,36,38,40,40,43,35];CH=[[52,55,59],[52,55,59],[48,52,55],[50,54,57],[52,55,59],[52,55,59],[55,59,62],[47,51,54]]
 M=[(0,76,1),(1,79,.5),(1.5,78,.5),(2,76,.5),(2.5,71,1.5),(4,74,1),(5,76,.5),(5.5,79,1),(6.5,81,.5),(7,83,1),(8,84,1.5),(9.5,83,.5),(10,79,1),(11,76,1),(12,78,1),(13,81,1),(14,78,.5),(14.5,74,1.5),
