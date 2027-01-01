@@ -42,12 +42,16 @@ FX={
 'spark':lambda:sum(np.pad(pluck(m,.4),(int(i*.07*sr),int((6-i)*.07*sr))) for i,m in enumerate((84,88,91,96,100,103))),
 'click':lambda:np.concatenate([lp(nz(.03),2)*2*np.exp(-90*T(.03)),np.zeros(1800),lp(nz(.04),3)*2*np.exp(-60*T(.04))]),
 'poof':lambda:lp(nz(.6),14)*np.exp(-6*T(.6))*4,
+'rocket':lambda:lp(nz(.45),3)*np.linspace(.2,1,len(T(.45)))*1.2+sweep(700,3200,.45)*.35,
+'bang':lambda:lp(nz(1.1),20)*np.exp(-5*T(1.1))*5+np.diff(nz(1.1),append=0)*np.exp(-9*T(1.1))*.25,
+'cricket':lambda:np.concatenate([np.sin(2*np.pi*4300*T(.3))*(np.sin(2*np.pi*28*T(.3))>0)*np.sin(np.pi*T(.3)/.3),np.zeros(int(.2*sr))]),
 'purr':lambda:env(lp(nz(1.1),20)*(np.sin(2*np.pi*24*T(1.1))>0),.1,.2)*4}
 # (line, seconds after the line's shot begins, effect, gain)
 C={'pee':[(0,0,'boing',.5),(1,.0,'whoosh',.5),(2,0,'scratch',.7),(2,.55,'pop',.7),(3,1.25,'spark',.5),(4,.1,'pop',.6),(4,1.45,'pop',.6),(7,0,'rain',.45),(7,1.4,'rain',.45),(5,.1,'cheer',.4),(5,.3,'ding',.4),(5,.9,'ding',.4),(5,1.4,'ding',.4),(6,.1,'pop',.6),(6,1.9,'gasp',.35),(7,0.57,'clap',.7),(7,1.14,'clap',.7),(7,1.71,'clap',.7),(7,2.28,'clap',.7),(7,2.86,'clap',.7),(8,.1,'cash',.8),(9,0,'whoosh',.5),(10,.1,'choir',.4),(11,0,'dun',.5),(11,.9,'beep',.4),(11,1.15,'beep',.4),(12,.0,'gasp',.6)],
 'puppy':[(0,0,'whoosh',.4),(1,.3,'pop',.6),(2,0,'poof',.5),(3,1.0,'womp',.22),(4,.05,'chew',.7),(4,.3,'chew',.7),(4,.56,'chew',.7),(4,.82,'chew',.7),(4,1.1,'chew',.7),(4,1.36,'chew',.7),(4,2.65,'pop',.8),(5,.35,'whistle',.3),(5,1.9,'pop',.8),(6,.3,'crash',.9),(6,1.75,'pop',.8),(7,.75,'pop',.4),(8,.1,'choir',.4),(9,.72,'dun',.7),(11,0,'beep',.5),(12,0,'gasp',.6)],
-'groom':[(0,0,'boing',.5),(1,0,'whoosh',.4),(2,.05,'pop',.8),(3,0,'spark',.6),(3,1,'cash',.6),(4,0,'whoosh',.4),(5,0,'purr',.2),(6,.2,'choir',.6),(7,.75,'pop',.5),(8,.73,'splash',1),(9,.35,'poof',.7),(9,.9,'poof',.6),(9,1.7,'spark',.4),(10,.1,'choir',.35),(11,.1,'thunder',.9),(11,0,'rain',.6),(12,0,'click',.9),(12,.1,'gasp',.5)]}[n]
-STOP={'pee':11,'puppy':9,'groom':11}[n];KEY={'pee':0,'puppy':-2,'groom':2}[n];BPM={'pee':104,'puppy':98,'groom':108}[n]
+'groom':[(0,0,'boing',.5),(1,0,'whoosh',.4),(2,.05,'pop',.8),(3,0,'spark',.6),(3,1,'cash',.6),(4,0,'whoosh',.4),(5,0,'purr',.2),(6,.2,'choir',.6),(7,.75,'pop',.5),(8,.73,'splash',1),(9,.35,'poof',.7),(9,.9,'poof',.6),(9,1.7,'spark',.4),(10,.1,'choir',.35),(11,.1,'thunder',.9),(11,0,'rain',.6),(12,0,'click',.9),(12,.1,'gasp',.5)],
+'newyear':[(0,.3,'bang',.35),(0,1.0,'bang',.35),(0,1.65,'bang',.3),(1,0,'scratch',.6),(1,.45,'pop',.6),(2,0,'whoosh',.4),(3,.05,'spark',.45),(4,1.8,'bang',.8),(4,1.84,'pop',1),(4,1.95,'whoosh',.9),(5,0,'click',.7),(5,.6,'pop',.5),(6,1.85,'pop',1.2),(6,1.88,'gasp',.6),(6,1.95,'splash',.4),(7,0,'boing',.5),(7,.7,'pop',.6),(8,1.58,'dun',.35),(8,2.33,'dun',.35),(8,2.98,'dun',.35),(9,.1,'cricket',.3),(9,.6,'cricket',.3),(10,.1,'cheer',.5),(10,.1,'ding',.5),(11,0,'purr',.35),(11,.5,'purr',.35),(11,1.0,'purr',.35),(12,0,'rocket',.8),(12,.42,'crash',1.1),(12,.95,'bang',.6),(12,1.2,'bang',.5),(12,1.5,'bang',.5),(12,1.75,'bang',.5)]}[n]
+STOP={'pee':11,'puppy':9,'groom':11,'newyear':9}[n];KEY={'pee':0,'puppy':-2,'groom':2,'newyear':0}[n];BPM={'pee':104,'puppy':98,'groom':108,'newyear':112}[n]
 shot=[0]+[l['start']-.1 for l in LN[1:]]
 mus=np.zeros(N);fx=np.zeros(N);b=60/BPM
 prog=[(45,(69,72,76)),(50,(69,74,77)),(52,(68,71,76)),(45,(69,72,76))]

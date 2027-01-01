@@ -207,3 +207,23 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 11 | But Miss Ivy record mi. | Miss Ivy holds up a phone: remix, one million views |
 | 12 | Now mi have concert Friday. | Crowd outside with signs: WE LOVE DUCHESS |
 | 13 | Miss Ivy seh: Bombaclat! | Tour poster: ONE NIGHT ONLY, NEXT TO MISS IVY'S HOUSE. Her face |
+
+## New Year's special. Mi Nuh Fraid A Fireworks
+
+*What it tests: Does a holiday skit most dog owners recognise travel further?*
+
+| | Duchess says | On screen |
+|---|---|---|
+| 1 | Mi nuh fraid a fireworks. | Shaking, cooking pot on her head, puppy calm beside her |
+| 2 | Mi cold. | Close-up. It is 84 degrees |
+| 3 | Mommy seh: Protect di puppy till midnight! | 9:00 PM. Mommy points |
+| 4 | Mi a di security. | Shades, SECURITY sign |
+| 5 | Ten o'clock, one balloon buss. | POP. She runs, the puppy does not move |
+| 6 | Mi did jus' a check di fridge. | Frozen in the fridge, icicles, cheese |
+| 7 | Eleven o'clock, one cork fly. | Daddy's bottle. She hits the ceiling |
+| 8 | Mi inna Daddy drawers. | Heart drawers on her head. Fashion |
+| 9 | Den di countdown start. Three! Two! One! | Family cheers, she squeezes her eyes shut |
+| 10 | Nutten. | Midnight, crickets |
+| 11 | See it deh? Mi brave. | Proud pose, pot thrown off |
+| 12 | Den di puppy seh: Watch dis. | Puppy beside a giant lit rocket |
+| 13 | Bombaclat! | Explosion. Sooty, fur blown out. HAPPY NEW YEAR! |

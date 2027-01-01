@@ -7,6 +7,7 @@ A separate project from the zodiac fights. The zodiac rules in the parent folder
 - Borrow the format, not the reference's cat, names, diet plot or follow-button overlay.
 - Closer: Duchess says "Bombaclat!" in full (user's choice, 2026-12-30; "Blouse an' sk—" confused them). Three deliveries are in `audio/bombaclat.mp3`.
 - Batch 1, approved 2026-12-30: 7 Weak Bladder (`pee`), 5 A Di Puppy Do It (`puppy`), 9 Fresh Groom (`groom`).
+- New Year's special (`newyear`, 2027-01-01, user asked): Mi Nuh Fraid A Fireworks. Scenes in `src/newyear.js`. Built on what held viewers in `groom` (4,522 views, 58% watched in 19 h): trouble visible in frame 1, joke by 3 s, a deadline by 8 s, her look changes 3+ times, 25-30 s.
 - Saved for a later batch (offer these before writing new ones): 1, 2, 3, 4, 6, 8, 10. The user approves each batch before rendering.
 - Voice: ElevenLabs "Annakay" (RRIjxt3K1iKEkfsLGRXU), eleven_v4, one take per skit, one line per paragraph with `[pause]`. Claude's pick; the user has not confirmed it.
 - `pee` reuses a take recorded for a cat, with the litter-box line cut. The dog version ("So mi lif' mi leg", "Rain a fall. Daddy a sleep stan' up") was never recorded: ElevenLabs' free plan was busy.
