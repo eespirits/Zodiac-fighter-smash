@@ -4,7 +4,7 @@
 - Keep TikTok's AI-generated switch off on each post (`metadata.tiktok.isAiGenerated: false`).
 - Cover: always set the video's `thumbnailOffset` to the VS screen: 1000 ms (videos made before 2026-12-30 use 6300 ms with the title opening, 3300 ms without). Buffer drops it when a post is copied or its video is re-attached, so check it again after either.
 - Save as a **draft** only. Never queue, schedule or publish unless the user asks for it. When the user says to post, post it right away: no confirmation questions (user, 2026-12-30). Pick any unstated detail yourself and report it after.
-- End captions with `Voice: elevenlabs.io` (the announcer is an ElevenLabs voice).
+- Leave the ElevenLabs credit (`Voice: elevenlabs.io`) out of all captions (user, 2026-12-31).
 - Keep this project separate: no characters, jokes or styles from the user's other projects.
 - Every video opens directly on the VS screen (first frame included), no title opening. `intro.js`, `logo.py` and `logo.js` hold the retired title.
 - Each fighter's two trait moves (the ones with `say` in `roster.js`) play once in slow motion with a zoom and their trait line. The final knockout keeps its own slow-motion finish.
