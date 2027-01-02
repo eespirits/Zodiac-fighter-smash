@@ -227,3 +227,15 @@ Every script follows the shape of the reference: accusation, denial, first joke,
 | 11 | See it deh? Mi brave. | Proud pose, pot thrown off |
 | 12 | Den di puppy seh: Watch dis. | Puppy beside a giant lit rocket |
 | 13 | Bombaclat! | Explosion. Sooty, fur blown out. HAPPY NEW YEAR! |
+
+# Batch 2 additions (offered 2027-01-02, not yet approved)
+All three copy the Fresh Groom opening: the mess on her body in frame 1, an accusation, then she renames it.
+
+## 11. Mi Nuh Stink
+Mommy seh mi stink. / Mi nuh stink. / Mi wear PERFUME. / Last night mi meet a cat. Black an' white. / Mi seh: Nice stripe. / Him tun roun'. / Now Daddy a sleep outside. / Di plant dead. / Mommy bathe mi inna tomato juice. / Now mi pink. Mi LOOK good. / So mi go back fi tell him thanks. / Him bring him family. / Bombaclat!
+
+## 12. Daddy Cut Mi Hair
+Daddy seh groomer too dear. / So him cut mi hair himself. / Mi nuh bald. Mi AERODYNAMIC. / Mommy come home at five. / Him seh: Nobody move. / Him glue it back. / Wrong side. / Him use di mop. / Him draw on mi eyebrow. / Mommy seh: Duchess, yuh look different. / Mi seh: New shampoo. / Den di breeze blow. / Bombaclat!
+
+## 13. Who Mash Up Di Christmas Tree
+Mommy seh mi mash up di tree. / Mi nuh mash it up. / Mi REDECORATE. / One ball did a look pon mi. / Mommy seh: Leave di tree alone! / Mi lef' it. Fi one minute. / Di ball wink. / Mi tap it. Likkle tap. / Di whole tree come dung. / Mi stan' up inna di corner wid di star. / Mommy seh: Di tree look nice! / Den she plug mi in. / Bombaclat!
