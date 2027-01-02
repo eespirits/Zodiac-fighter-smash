@@ -239,3 +239,8 @@ Daddy seh groomer too dear. / So him cut mi hair himself. / Mi nuh bald. Mi AERO
 
 ## 13. Who Mash Up Di Christmas Tree
 Mommy seh mi mash up di tree. / Mi nuh mash it up. / Mi REDECORATE. / One ball did a look pon mi. / Mommy seh: Leave di tree alone! / Mi lef' it. Fi one minute. / Di ball wink. / Mi tap it. Likkle tap. / Di whole tree come dung. / Mi stan' up inna di corner wid di star. / Mommy seh: Di tree look nice! / Den she plug mi in. / Bombaclat!
+
+## Batch 2 voice scripts still to record (one take each, eleven_v4, Annakay)
+**haircut:** [strong Jamaican accent] [annoyed] Daddy cut mi hair. / [deadpan] Mi nuh bald. / [proud] Mi AERODYNAMIC. / Daddy seh: [stern] Groomer too dear! / [nervous] But Mommy come home at five. / [deadpan] So him glue it back. Wrong side. / [dramatically] Den him use di MOP. / [annoyed] Den him draw on mi eyebrow. / Mommy seh: [suspicious] Duchess, yuh look different! / [innocent] Mi seh: New shampoo. / [nervous] Den di breeze blow.
+
+**guard:** [strong Jamaican accent] [proud] Daddy seh mi a guard dog. / [deadpan] Mi VICIOUS. / [smug] Mi see EVERYTING. / [nervous] Den one tief come inna di house. / [angry] Mi show him mi teeth. / [happy] Him show mi sausage. / [deadpan] So now him name Trevor. / [cheerful] Mi show Trevor weh di TV deh. / [helpful] Trevor cyaan see good. Mi hol' di light. / [sweetly] Mi tell him: Drive safe! / Daddy seh: [shouting] Duchess! Weh di TV? / [innocent] Mi neva see nobody. / [nervous] Den him check di doorbell camera.
